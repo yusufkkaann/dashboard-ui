@@ -1,8 +1,7 @@
 <template>
 	<div class="bg-white p-6 rounded-lg shadow-sm">
-		<!-- Traffic Statistics Cards -->
+		<!--  Card Kısmı -->
 		<div class="grid grid-cols-4 gap-4 mb-6">
-			<!-- Total Traffic Card -->
 			<div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
 				<div class="flex items-center justify-between">
 					<div class="flex items-center">
@@ -22,7 +21,6 @@
 				</div>
 			</div>
 
-			<!-- TCP Traffic Card -->
 			<div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
 				<div class="flex items-center justify-between">
 					<h3 class="text-sm font-semibold text-gray-900">TCP Traffic</h3>
@@ -39,7 +37,6 @@
 				</div>
 			</div>
 
-			<!-- UDP Traffic Card -->
 			<div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
 				<div class="flex items-center justify-between">
 					<h3 class="text-sm font-semibold text-gray-900">UDP Traffic</h3>
@@ -56,7 +53,6 @@
 				</div>
 			</div>
 
-			<!-- RTT Card -->
 			<div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
 				<div class="flex items-center justify-between">
 					<h3 class="text-sm font-semibold text-gray-900">RTT</h3>
@@ -74,19 +70,18 @@
 			</div>
 		</div>
 
-		<!-- Tab Navigation -->
+		<!-- tab seçme -->
 		<div class="flex space-x-8 mb-6 border-b border-gray-200">
 			<button v-for="tab in tabs" :key="tab" @click="activeTab = tab" :class="['pb-2 px-1 text-sm font-medium border-b-2 transition-colors', activeTab === tab ? 'text-blue-600 border-blue-600' : 'text-gray-500 border-transparent hover:text-gray-700']">
 				{{ tab }}
 			</button>
 		</div>
 
-		<!-- Charts Container -->
+		<!-- Grafikler -->
 		<div class="space-y-8">
-			<!-- Total Download Chart -->
+			<!-- Total Download Grafiği -->
 			<div class="relative">
 				<div class="bg-gray-50 rounded p-8">
-					<!-- Pause button in top right corner -->
 					<button class="absolute top-5 right-[20px] flex items-center justify-center p-2 bg-blue-600 text-white rounded hover:bg-blue-700 z-10">
 						<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
 							<path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zM11 8a1 1 0 112 0v4a1 1 0 11-2 0V8z" clip-rule="evenodd" />
@@ -100,7 +95,6 @@
 					<div class="relative">
 						<apexchart type="line" :options="downloadChartOptions" :series="downloadSeries" height="250" />
 
-						<!-- Chart control buttons -->
 						<div class="absolute top-[-10px] right-2 flex space-x-1">
 							<button class="p-1 text-gray-400 hover:text-gray-600 bg-white rounded shadow-sm">
 								<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -132,10 +126,9 @@
 				</div>
 			</div>
 
-			<!-- Total Upload Chart -->
+			<!-- Total Upload Grafiği -->
 			<div class="relative">
 				<div class="bg-gray-50 rounded p-8">
-					<!-- Pause button in top right corner -->
 					<button class="absolute top-5 right-[20px] flex items-center justify-center p-2 bg-blue-600 text-white rounded hover:bg-blue-700 z-10">
 						<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
 							<path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zM11 8a1 1 0 112 0v4a1 1 0 11-2 0V8z" clip-rule="evenodd" />
@@ -149,7 +142,6 @@
 					<div class="relative">
 						<apexchart type="line" :options="uploadChartOptions" :series="uploadSeries" height="250" />
 
-						<!-- Chart control buttons -->
 						<div class="absolute top-[-10px] right-2 flex space-x-1">
 							<button class="p-1 text-gray-400 hover:text-gray-600 bg-white rounded shadow-sm">
 								<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -220,11 +212,11 @@ const downloadChartOptions = computed(() => ({
 	grid: {
 		show: true,
 		borderColor: "#d1d5db",
-		strokeDashArray: 0, // Düz çizgi
+		strokeDashArray: 0,
 		position: "back",
 		row: {
 			colors: ["transparent", "transparent"],
-			opacity: 0.8, // Daha belirgin
+			opacity: 0.8,
 		},
 		column: {
 			colors: ["transparent", "transparent"],
@@ -251,8 +243,8 @@ const downloadChartOptions = computed(() => ({
 		},
 		axisBorder: {
 			show: true,
-			color: "#d1d5db", // Daha koyu gri
-			width: 2, // Daha kalın çizgi
+			color: "#d1d5db",
+			width: 2,
 		},
 		axisTicks: {
 			show: false,
@@ -261,7 +253,7 @@ const downloadChartOptions = computed(() => ({
 	yaxis: {
 		min: 100,
 		max: 100000,
-		tickAmount: 3, // Bu sayede 4 değer çıkar (min dahil)
+		tickAmount: 3,
 		logarithmic: true,
 		labels: {
 			formatter: function (value) {

@@ -47,16 +47,3 @@ import Dashboard from "./components/Dashboard.vue"
 		</div>
 	</div>
 </template>
-
-<style scoped>
-.toggle-checkbox:checked {
-	right: 0;
-	border-color: #10b981;
-}
-.toggle-checkbox:checked + .toggle-label {
-	background-color: #10b981;
-}
-.toggle-label {
-	transition: background-color 0.2s ease-in-out;
-}
-</style>
